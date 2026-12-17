@@ -1,0 +1,32 @@
+<!-- Author: Jacob Sanchez -->
+<!-- Admin list of animal shelters -->
+<h1>All Shelters</h1>
+
+<p><%= link_to 'Add Shelter', new_admin_shelter_path %></p>
+
+<table border="1" cellpadding="5" cellspacing="0" style="width: 100%; border-collapse: collapse;">
+  <thead>
+    <tr>
+      <th>Name</th>
+      <th>Address</th>
+      <th>Phone</th>
+      <th>Email</th>
+      <th>Actions</th>
+    </tr>
+  </thead>
+  <tbody>
+    <% @shelters.each do |shelter| %>
+      <tr id="shelter-row-<%= shelter.id %>">
+        <td><%= shelter.name %></td>
+        <td><%= shelter.address %></td>
+        <td><%= shelter.phone %></td>
+        <td><%= shelter.email %></td>
+        <td>
+          <%= button_to 'Delete', admin_shelter_path(shelter), method: :delete, data: { turbo_confirm: 'Are you sure?' } %>
+        </td>
+      </tr>
+    <% end %>
+  </tbody>
+</table>
+
+<p style="margin-top: 1rem;"><%= link_to 'Back to Dashboard', admin_dashboard_path %></p>

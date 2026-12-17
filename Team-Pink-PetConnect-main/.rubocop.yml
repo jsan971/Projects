@@ -1,0 +1,63 @@
+plugins:
+  - rubocop-performance
+  - rubocop-rails
+  - rubocop-rspec
+
+AllCops:
+  NewCops: enable
+  SuggestExtensions: false
+  Exclude:
+    - "bin/**/*"
+    - "db/schema.rb"
+    - "db/*_schema.rb"
+    - "node_modules/**/*"
+    - "tmp/**/*"
+    - "vendor/**/*"
+    - "log/**/*"
+    - "storage/**/*"
+
+Layout/EndOfLine:
+  Enabled: false
+
+Metrics/MethodLength:
+  Max: 40
+
+Metrics/AbcSize:
+  Max: 30
+
+Metrics/ClassLength:
+  Max: 200
+
+Metrics/ModuleLength:
+  Max: 180
+
+Metrics/BlockLength:
+  Exclude:
+    - "config/**/*"
+    - "spec/**/*"
+    - "lib/tasks/**/*"
+    - "Guardfile"
+
+Layout/LineLength:
+  Max: 140
+  Exclude:
+    - "config/**/*"
+
+Rails/UniqueValidationWithoutIndex:
+  Exclude:
+    - "app/models/pet.rb"
+    - "app/models/shelter.rb"
+
+# Rails classes (controllers, models, jobs) rarely need a doc comment
+Style/Documentation:
+  Enabled: false
+
+# Flash and form copy stays in the views. This app does not use locale files.
+Rails/I18nLocaleTexts:
+  Enabled: false
+
+RSpec/ExampleLength:
+  Max: 15
+
+RSpec/MultipleExpectations:
+  Max: 3

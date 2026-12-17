@@ -1,0 +1,55 @@
+<div class="adoption-page">
+  <div class="adoption-page-header adoption-detail-header">
+    <div>
+      <p class="adoption-eyebrow">Application Details</p>
+      <h1>
+        <%= @adoption_application.pet&.name || "Pet ##{@adoption_application.pet_id}" %>
+      </h1>
+    </div>
+
+    <span class="adoption-status-badge">
+      <%= @adoption_application.status %>
+    </span>
+  </div>
+
+  <div class="adoption-detail-card">
+    <div class="adoption-detail-row">
+      <p class="adoption-detail-label">Applicant Name:</p>
+      <p class="adoption-detail-value"><%= @adoption_application.user.name %></p>
+    </div>
+    <div class="adoption-detail-row">
+      <p class="adoption-detail-label">Applicant Email:</p>
+      <p class="adoption-detail-value"><%= @adoption_application.user.email %></p>
+    </div>
+    <div class="adoption-detail-row">
+      <p class="adoption-detail-label">Pet Name:</p>
+      <p class="adoption-detail-value"><%= @adoption_application.pet&.name || "Pet ##{@adoption_application.pet_id}" %></p>
+    </div>
+    <div class="adoption-detail-row">
+      <p class="adoption-detail-label">Housing Type:</p>
+      <p class="adoption-detail-value"><%= @adoption_application.housing_type %></p>
+    </div>
+    <div class="adoption-detail-row">
+      <p class="adoption-detail-label">Household Description:</p>
+      <p class="adoption-detail-value"><%= @adoption_application.household_description %></p>
+    </div>
+    <div class="adoption-detail-row">
+      <p class="adoption-detail-label">Previous Pet Experience:</p>
+      <p class="adoption-detail-value"><%= @adoption_application.previous_pet_experience %></p>
+    </div>
+    <div class="adoption-detail-row">
+      <p class="adoption-detail-label">Additional Comments:</p>
+      <p class="adoption-detail-value"><%= @adoption_application.additional_comments %></p>
+    </div>
+    <div class="adoption-detail-row">
+      <p class="adoption-detail-label">Application Status:</p>
+      <p class="adoption-detail-value"><%= @adoption_application.status %></p>
+    </div>
+    <div class="adoption-detail-row">
+      <p class="adoption-detail-label">Application Date:</p>
+      <p class="adoption-detail-value"><%= @adoption_application.created_at.strftime('%B %d, %Y') %></p>
+    </div>
+  </div>
+</div>
+
+<%= link_to 'Back to dashboard', dashboard_path %>

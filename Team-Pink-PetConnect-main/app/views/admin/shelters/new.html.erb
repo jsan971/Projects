@@ -1,0 +1,57 @@
+<!-- Author: Jacob Sanchez and Fabiola Nino-->
+<!-- Form for administrators to create a new animal shelter -->
+
+<div class="admin-form-page">
+  <div class="admin-form-card admin-form-card-blue">
+    <p class="admin-form-eyebrow">Shelter Network</p>
+    <h1>Create New Shelter</h1>
+    <p class="admin-form-subtitle">
+      Add a shelter to the PetConnect network so users can be assigned and managed.
+    </p>
+
+    <% if @shelter.errors.any? %>
+      <div class="admin-form-error" role="alert">
+        <h2>
+          <%= pluralize(@shelter.errors.count, 'error') %>
+          prevented this shelter from being saved:
+        </h2>
+
+        <ul>
+          <% @shelter.errors.full_messages.each do |message| %>
+            <li><%= message %></li>
+          <% end %>
+        </ul>
+      </div>
+    <% end %>
+
+    <%= form_with model: @shelter, url: admin_shelters_path, class: 'admin-form' do |form| %>
+      <div class="admin-form-group">
+        <%= form.label :name, 'Name' %>
+        <%= form.text_field :name, placeholder: 'Shelter name' %>
+      </div>
+
+      <div class="admin-form-group">
+        <%= form.label :address, 'Address' %>
+        <%= form.text_field :address, placeholder: 'Street address' %>
+      </div>
+
+      <div class="admin-form-group">
+        <%= form.label :phone, 'Phone' %>
+        <%= form.text_field :phone, placeholder: 'Phone number' %>
+      </div>
+
+      <div class="admin-form-group">
+        <%= form.label :email, 'Email' %>
+        <%= form.email_field :email, placeholder: 'shelter@example.com' %>
+      </div>
+
+      <div class="admin-form-actions">
+        <%= form.submit 'Create Shelter', class: 'admin-form-submit' %>
+      </div>
+    <% end %>
+
+    <div class="admin-form-back">
+      <%= link_to '← Back to Dashboard', admin_dashboard_path %>
+    </div>
+  </div>
+</div>

@@ -1,0 +1,47 @@
+# Author: Jacob Sanchez
+# Fixture data for users representing all four roles: adopter, shelter_staff, shelter_admin, and admin.
+# Includes the designated administrative accounts with passwords encrypted.
+
+one:
+  name: "Jane Doe"
+  email: "jane@example.com"
+  password_digest: <%= BCrypt::Password.create("secret123") %>
+  role: "adopter"
+
+two:
+  name: "John Smith"
+  email: "john@example.com"
+  password_digest: <%= BCrypt::Password.create("secret123") %>
+  role: "adopter"
+
+staff:
+  name: "Sarah Staff"
+  email: "staff@example.com"
+  password_digest: <%= BCrypt::Password.create("secret123") %>
+  role: "shelter_staff"
+  shelter: one
+
+shelter_admin:
+  name: "Sam Shelter Admin"
+  email: "shelter_admin@example.com"
+  password_digest: <%= BCrypt::Password.create("secret123") %>
+  role: "shelter_admin"
+  shelter: one
+
+jacob_admin:
+  name: "Jacob Sanchez"
+  email: "jsan97@tamu.edu"
+  password_digest: <%= BCrypt::Password.create("jsan97password") %>
+  role: "admin"
+
+fabiola_admin:
+  name: "Fabiola Nino"
+  email: "fl0werfabi@tamu.edu"
+  password_digest: <%= BCrypt::Password.create("fl0werfabi") %>
+  role: "admin"
+
+mario_admin:
+  name: "Mario Bolivar Pando"
+  email: "mbolivar@tamu.edu"
+  password_digest: <%= BCrypt::Password.create("mbolivar") %>
+  role: "admin"

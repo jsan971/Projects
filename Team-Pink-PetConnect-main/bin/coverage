@@ -1,0 +1,17 @@
+#!/usr/bin/env ruby
+# frozen_string_literal: true
+ENV['BUNDLE_GEMFILE'] ||= File.expand_path('../Gemfile', __dir__)
+ENV['SKIP_COVERAGE_MINIMUM'] = '1'
+
+require 'bundler/setup'
+
+Dir.chdir(File.expand_path('..', __dir__))
+
+results = Dir['coverage/{rspec,cucumber}/.resultset.json']
+if results.empty?
+  warn 'coverage: no results found, run bin/rspec and bin/cucumber first'
+  exit 0
+end
+
+require 'simplecov'
+SimpleCov.collate(results) { coverage_dir 'coverage' }

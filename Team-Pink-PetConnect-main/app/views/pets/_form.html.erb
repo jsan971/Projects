@@ -1,0 +1,62 @@
+<%= form_with model: pet do |form| %>
+  <% if pet.errors.any? %>
+    <div role="alert">
+      <h2>Please correct the errors:</h2>
+      <ul>
+        <% pet.errors.full_messages.each do |message| %>
+          <li><%= message %></li>
+        <% end %>
+      </ul>
+    </div>
+  <% end %>
+
+  <div>
+    <%= form.label :name %>
+    <%= form.text_field :name, required: true %>
+  </div>
+
+  <div>
+    <%= form.label :species %>
+    <%= form.text_field :species, required: true %>
+  </div>
+
+  <div>
+    <%= form.label :breed %>
+    <%= form.text_field :breed %>
+  </div>
+
+  <div>
+    <%= form.label :age %>
+    <%= form.number_field :age, min: 0 %>
+  </div>
+
+  <div>
+    <%= form.label :sex %>
+    <%= form.select :sex, options_for_select(%w[Male Female], pet.sex), include_blank: true %>
+  </div>
+
+  <div>
+    <%= form.label :size %>
+    <%= form.select :size, options_for_select(%w[Small Medium Large], pet.size), include_blank: true %>
+  </div>
+
+  <div>
+    <%= form.label :description %>
+    <%= form.text_area :description %>
+  </div>
+
+  <div>
+    <%= form.label :adoption_status %>
+    <%= form.select :adoption_status, options_for_select(Pet::ADOPTION_STATUS, pet.adoption_status), required: true %>
+  </div>
+
+  <div>
+    <%= form.label :image_url, 'Image URL (optional)' %>
+    <%= form.url_field :image_url %>
+  </div>
+
+  <div class="pet-form-actions">
+    <%= form.submit class: 'pet-form-submit' %>
+    <%= link_to 'Cancel', cancel_path, class: 'pet-form-cancel' %>
+  </div>
+<% end %>

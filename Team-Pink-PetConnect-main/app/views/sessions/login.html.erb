@@ -1,0 +1,39 @@
+<!-- Author: Jacob Sanchez and Fabiola Nino-->
+<!-- Simple login screen for regular adopters, shelter workers, and site admins -->
+
+<div class="auth-page">
+  <div class="auth-card">
+    <p class="auth-eyebrow">Welcome back</p>
+    <h1><%= @portal_title || 'Login' %></h1>
+    <p class="auth-subtitle">
+      Sign in to continue your PetConnect journey.
+    </p>
+
+    <%= form_with url: login_path, class: 'auth-form' do |form| %>
+      <%= hidden_field_tag :portal_title, @portal_title %>
+
+      <div class="auth-form-group">
+        <%= form.label :email, 'Email' %>
+        <%= form.email_field :email,
+                             autocomplete: 'email',
+                             placeholder: 'you@example.com' %>
+      </div>
+
+      <div class="auth-form-group">
+        <%= form.label :password, 'Password' %>
+        <%= form.password_field :password,
+                                autocomplete: 'current-password',
+                                placeholder: 'Enter your password' %>
+      </div>
+
+      <div class="auth-form-actions">
+        <%= form.submit 'Login', class: 'auth-primary-button' %>
+      </div>
+    <% end %>
+
+    <div class="auth-helper">
+      <span>New to PetConnect?</span>
+      <%= link_to 'Create an adopter account', register_path %>
+    </div>
+  </div>
+</div>

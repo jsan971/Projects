@@ -1,0 +1,75 @@
+<div class="home-page">
+  <section class="home-hero">
+    <div class="home-hero-copy">
+      <p class="home-eyebrow">Find. Connect. Adopt.</p>
+
+      <h1>PetConnect</h1>
+
+      <p class="home-hero-text">
+        Helping adopters find their new best friend while giving shelters
+        simple tools to manage the adoption journey.
+      </p>
+
+      <div class="home-hero-actions">
+        <%= link_to 'Browse Available Pets',
+                    pets_path,
+                    class: 'home-primary-button' %>
+
+        <% unless current_user %>
+          <%= link_to 'Create an Account',
+                      register_path,
+                      class: 'home-secondary-button' %>
+        <% end %>
+      </div>
+    </div>
+
+    <div class="home-hero-visual">
+      <div class="home-visual-card home-visual-pink">💗</div>
+      <div class="home-visual-card home-visual-green">🐾</div>
+      <div class="home-visual-card home-visual-blue">★</div>
+    </div>
+  </section>
+
+  <section class="home-how-it-works">
+    <div class="home-section-heading">
+      <p class="home-eyebrow">How PetConnect Works</p>
+      <h2>Your adoption journey, all in one place</h2>
+      <p>
+        From discovering a pet to tracking your application, PetConnect
+        keeps the process simple and organized.
+      </p>
+    </div>
+
+    <div class="home-steps-grid">
+      <article class="home-step-card home-step-green">
+        <div class="home-step-icon">🐾</div>
+        <span class="home-step-number">01</span>
+        <h3>Browse Pets</h3>
+        <p>
+          Explore pets currently available for adoption and learn more about
+          their personality, shelter, and needs.
+        </p>
+      </article>
+
+      <article class="home-step-card home-step-pink">
+        <div class="home-step-icon">💗</div>
+        <span class="home-step-number">02</span>
+        <h3>Apply to Adopt</h3>
+        <p>
+          Submit an adoption application directly through PetConnect when you
+          find the right pet for you.
+        </p>
+      </article>
+
+      <article class="home-step-card home-step-blue">
+        <div class="home-step-icon">✓</div>
+        <span class="home-step-number">03</span>
+        <h3>Track Your Journey</h3>
+        <p>
+          Return to your dashboard to review submitted applications and follow
+          their current status.
+        </p>
+      </article>
+    </div>
+  </section>
+</div>

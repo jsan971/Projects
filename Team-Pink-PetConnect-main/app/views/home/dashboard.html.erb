@@ -1,0 +1,35 @@
+<!-- Author: Jacob Sanchez and Fabiola Nino-->
+<!-- Account dashboard for adopters showing their welcome message and any associated shelters -->
+<div class="dashboard-page">
+  <div class="dashboard-header">
+    <p class="dashboard-eyebrow">Welcome back</p>
+    <h1>Dashboard</h1>
+    <p>
+      Welcome to your account dashboard, <%= current_user.name %>.
+      Manage your adoption journey and quickly access the features you use most.
+    </p>
+  </div>
+
+  <div class="dashboard-grid">
+    <%= link_to pets_path, class: 'dashboard-card dashboard-card-green' do %>
+      <div class="dashboard-card-icon">🐾</div>
+      <h2>Browse Pets</h2>
+      <p>Explore pets that are currently available for adoption.</p>
+      <span>View available pets →</span>
+    <% end %>
+
+    <%= link_to adoption_applications_path, class: 'dashboard-card dashboard-card-pink' do %>
+      <div class="dashboard-card-icon">💗</div>
+      <h2>My Applications</h2>
+      <p>Review your submitted applications and track their current status.</p>
+      <span>View applications →</span>
+    <% end %>
+
+    <%= link_to favorites_path, class: 'dashboard-card dashboard-card-blue' do %>
+      <div class="dashboard-card-icon">☆</div>
+      <h2>Favorites</h2>
+      <p>Save pets you are interested in while browsing available listings.</p>
+      <span>View favorite pets →</span>
+    <% end %>
+  </div>
+</div>

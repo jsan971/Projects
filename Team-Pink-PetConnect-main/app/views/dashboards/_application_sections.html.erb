@@ -1,0 +1,59 @@
+<% if @recent_applications.any? %>
+  <div class='applications-section'>
+    <h2>Recent Adoption Applications</h2>
+    <%= render partial: 'dashboards/applications_list', locals: { applications: @recent_applications } %>
+  </div>
+
+  <div class="applications-section">
+    <h2>Pending Adoption Applications</h2>
+    <%= render partial: 'dashboards/applications_list', locals: { applications: @pending_applications, show_view: true } %>
+  </div>
+
+  <div class="applications-section">
+    <h2>Under Review Applications</h2>
+    <table>
+      <thead>
+        <tr>
+          <th>Applicant Name</th>
+          <th>Pet Name</th>
+          <th>Status</th>
+          <th>Actions</th>
+        </tr>
+      </thead>
+      <tbody>
+        <% @under_review_applications.each do |application| %>
+          <tr>
+            <td><%= application.user.name %></td>
+            <td><%= application.pet.name %></td>
+            <td><%= application.status.humanize %></td>
+            <td>
+              <%= link_to 'View', adoption_application_path(application), class: 'adoption-primary-link' %> |
+              <%= button_to 'Accept',
+                            update_status_adoption_application_path(application),
+                            class: 'adoption-primary-button',
+                            method: :patch,
+                            params: { status: 'Approved' } %>
+              <%= button_to 'Reject',
+                            update_status_adoption_application_path(application),
+                            class: 'adoption-primary-button',
+                            method: :patch,
+                            params: { status: 'Denied' } %>
+            </td>
+          </tr>
+        <% end %>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="applications-section">
+    <h2>Accepted Applications</h2>
+    <%= render partial: 'dashboards/applications_list', locals: { applications: @accepted_applications } %>
+  </div>
+
+  <div class="applications-section">
+    <h2>Rejected Applications</h2>
+    <%= render partial: 'dashboards/applications_list', locals: { applications: @rejected_applications } %>
+  </div>
+<% else %>
+  <p>No applications found</p>
+<% end %>

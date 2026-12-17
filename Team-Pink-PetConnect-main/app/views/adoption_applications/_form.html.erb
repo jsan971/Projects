@@ -1,0 +1,59 @@
+<%= form_with model: adoption_application, class: 'adoption-form-card' do |form| %>
+  <% if adoption_application.errors.any? %>
+    <div class="adoption-error-box" role="alert">
+      <h2>
+        <%= pluralize(adoption_application.errors.count, 'error') %>
+        prevented this application from being submitted:
+      </h2>
+
+      <ul>
+        <% adoption_application.errors.full_messages.each do |message| %>
+          <li><%= message %></li>
+        <% end %>
+      </ul>
+    </div>
+  <% end %>
+
+  <div class="adoption-pet-summary">
+    <span class="adoption-pet-label">Applying to adopt</span>
+    <strong>
+      <%= adoption_application.pet&.name || 'Please select a pet from the available listings.' %>
+    </strong>
+  </div>
+
+  <%= form.hidden_field :pet_id %>
+
+  <div class="adoption-form-group">
+    <%= form.label :housing_type, 'Housing Type' %>
+    <%= form.text_field :housing_type,
+                        required: true,
+                        placeholder: 'Apartment, house, townhouse, etc.' %>
+  </div>
+
+  <div class="adoption-form-group">
+    <%= form.label :household_description, 'Household Description' %>
+    <%= form.text_area :household_description,
+                       required: true,
+                       rows: 4,
+                       placeholder: 'Tell us about the people and pets in your household.' %>
+  </div>
+
+  <div class="adoption-form-group">
+    <%= form.label :previous_pet_experience, 'Previous Pet Experience' %>
+    <%= form.text_area :previous_pet_experience,
+                       required: true,
+                       rows: 4,
+                       placeholder: 'Tell us about your experience caring for pets.' %>
+  </div>
+
+  <div class="adoption-form-group">
+    <%= form.label :additional_comments, 'Additional Comments (Optional)' %>
+    <%= form.text_area :additional_comments,
+                       rows: 4,
+                       placeholder: 'Anything else you would like the shelter to know?' %>
+  </div>
+
+  <div class="adoption-form-actions">
+    <%= form.submit 'Submit Application', class: 'adoption-primary-button' %>
+  </div>
+<% end %>

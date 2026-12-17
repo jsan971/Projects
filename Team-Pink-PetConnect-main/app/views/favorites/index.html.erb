@@ -1,0 +1,35 @@
+<main class="pets-page">
+  <div class="pets-page-header">
+    <div>
+      <p class="pets-page-eyebrow">Your Favorite Pets</p>
+      <h1>Favorites</h1>
+      <p>Pets you have favorited while browsing available listings.</p>
+    </div>
+  </div>
+
+  <% if @pets.any? %>
+    <div class="pets-grid">
+      <% @pets.each do |pet| %>
+        <article class="pet-card">
+          <% if pet.image_url.present? %>
+            <%= image_tag pet.image_url, alt: pet.name, class: 'pet-card-image' %>
+          <% else %>
+            <div class="pet-card-image-placeholder">🐾</div>
+          <% end %>
+          <div class="pet-card-content">
+            <h2><%= link_to pet.name, pet_path(pet) %></h2>
+            <p><strong>Species:</strong> <%= pet.species %></p>
+            <p><strong>Shelter:</strong> <%= pet.shelter.name %></p>
+            <%= link_to 'View Details →', pet_path(pet), class: 'pet-card-link' %>
+          </div>
+        </article>
+      <% end %>
+    </div>
+  <% else %>
+    <div class="pets-empty-state">
+      <div class="pets-empty-state-icon">🐾</div>
+      <h2>You haven't favorited any pets yet. Start browsing and add your favorites!</h2>
+      <%= link_to 'Browse Pets', pets_path, class: 'pet-card-link' %>
+    </div>
+  <% end %>
+</main>

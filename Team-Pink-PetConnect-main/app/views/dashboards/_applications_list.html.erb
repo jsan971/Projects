@@ -1,0 +1,29 @@
+<% show_view = local_assigns.fetch(:show_view, false) %>
+<table>
+  <thead>
+    <tr>
+      <th>Applicant Name</th>
+      <th>Pet Name</th>
+      <th>Status</th>
+      <% if show_view %>
+        <th>Actions</th>
+      <% end %>
+    </tr>
+  </thead>
+  <tbody>
+    <% applications.each do |application| %>
+      <tr>
+        <td><%= application.user.name %></td>
+        <td><%= application.pet.name %></td>
+        <td><%= application.status.humanize %></td>
+        <% if show_view %>
+          <td>
+          <%= link_to 'View',
+                      adoption_application_path(application),
+                      class: 'adoption-primary-link' %>
+          </td>
+        <% end %>
+      </tr>
+    <% end %>
+  </tbody>
+</table>

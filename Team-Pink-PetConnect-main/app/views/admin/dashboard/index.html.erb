@@ -1,0 +1,280 @@
+<!-- Author: Jacob Sanchez and Fabiola Nino-->
+<!-- Admin management dashboard with separated user types, shelter listing, and quick actions -->
+
+<div class="admin-page">
+  <div class="admin-header">
+    <p class="admin-eyebrow">Site Administration</p>
+    <h1>Admin Management Dashboard</h1>
+    <p>Welcome back, <%= current_user.name %>. Manage users, shelters, and account access across PetConnect.</p>
+  </div>
+
+  <section class="admin-quick-actions">
+    <%= link_to edit_admin_password_path, class: 'admin-action-card admin-action-green' do %>
+      <div class="admin-action-icon">🔐</div>
+      <h2>Change My Password</h2>
+      <p>Update your administrator account password.</p>
+    <% end %>
+
+    <%= link_to new_admin_user_path, class: 'admin-action-card admin-action-pink' do %>
+      <div class="admin-action-icon">＋</div>
+      <h2>Create New User</h2>
+      <p>Add a new adopter, shelter staff member, shelter admin, or administrator.</p>
+    <% end %>
+
+    <%= link_to new_admin_shelter_path, class: 'admin-action-card admin-action-blue' do %>
+      <div class="admin-action-icon">🏠</div>
+      <h2>Add Shelter</h2>
+      <p>Create a new shelter and make it available for user assignments.</p>
+    <% end %>
+  </section>
+
+  <section class="admin-management-card admin-card-green">
+    <div class="admin-section-heading">
+      <div>
+        <p class="admin-section-label">System Users</p>
+        <h2>Administrators (<%= @admins.count %>)</h2>
+      </div>
+    </div>
+
+    <div class="management-table-wrapper">
+      <table class="management-table">
+        <thead>
+          <tr>
+            <th>Name</th>
+            <th>Email</th>
+            <th>Actions</th>
+          </tr>
+        </thead>
+
+        <tbody>
+          <% @admins.each do |admin_user| %>
+            <tr id="user-row-<%= admin_user.id %>">
+              <td><strong><%= admin_user.name %></strong></td>
+              <td><%= admin_user.email %></td>
+              <td>
+                <div class="management-row-actions">
+                  <%= link_to 'Change Password', password_admin_user_path(admin_user) %>
+
+                  <%= button_to 'Delete',
+                                admin_user_path(admin_user),
+                                method: :delete,
+                                data: { turbo_confirm: 'Delete this admin account?' },
+                                class: 'management-delete-button' %>
+                </div>
+              </td>
+            </tr>
+          <% end %>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="admin-management-card admin-card-blue">
+    <div class="admin-section-heading">
+      <div>
+        <p class="admin-section-label">Shelter Leadership</p>
+        <h2>Shelter Admins (<%= @shelter_admins.count %>)</h2>
+      </div>
+    </div>
+
+    <div class="management-table-wrapper">
+      <table class="management-table">
+        <thead>
+          <tr>
+            <th>Name</th>
+            <th>Email</th>
+            <th>Assigned Shelter</th>
+            <th>Actions</th>
+          </tr>
+        </thead>
+
+        <tbody>
+          <% if @shelter_admins.empty? %>
+            <tr>
+              <td colspan="4" class="management-empty-cell">
+                No shelter admins registered yet.
+              </td>
+            </tr>
+          <% else %>
+            <% @shelter_admins.each do |shelter_admin_user| %>
+              <tr id="user-row-<%= shelter_admin_user.id %>">
+                <td><strong><%= shelter_admin_user.name %></strong></td>
+                <td><%= shelter_admin_user.email %></td>
+                <td><%= shelter_admin_user.shelter&.name || 'Unassigned' %></td>
+                <td>
+                  <div class="management-row-actions">
+                    <%= link_to 'Change Password',
+                                password_admin_user_path(shelter_admin_user) %>
+
+                    <%= button_to 'Delete',
+                                  admin_user_path(shelter_admin_user),
+                                  method: :delete,
+                                  data: { turbo_confirm: 'Delete this shelter admin account?' },
+                                  class: 'management-delete-button' %>
+                  </div>
+                </td>
+              </tr>
+            <% end %>
+          <% end %>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="admin-management-card admin-card-pink">
+    <div class="admin-section-heading">
+      <div>
+        <p class="admin-section-label">Shelter Team</p>
+        <h2>Shelter Staff (<%= @shelter_staff.count %>)</h2>
+      </div>
+    </div>
+
+    <div class="management-table-wrapper">
+      <table class="management-table">
+        <thead>
+          <tr>
+            <th>Name</th>
+            <th>Email</th>
+            <th>Assigned Shelter</th>
+            <th>Actions</th>
+          </tr>
+        </thead>
+
+        <tbody>
+          <% if @shelter_staff.empty? %>
+            <tr>
+              <td colspan="4" class="management-empty-cell">
+                No shelter staff registered yet.
+              </td>
+            </tr>
+          <% else %>
+            <% @shelter_staff.each do |staff_user| %>
+              <tr id="user-row-<%= staff_user.id %>">
+                <td><strong><%= staff_user.name %></strong></td>
+                <td><%= staff_user.email %></td>
+                <td><%= staff_user.shelter&.name || 'Unassigned' %></td>
+                <td>
+                  <div class="management-row-actions">
+                    <%= link_to 'Change Password', password_admin_user_path(staff_user) %>
+
+                    <%= button_to 'Delete',
+                                  admin_user_path(staff_user),
+                                  method: :delete,
+                                  data: { turbo_confirm: 'Delete this staff account?' },
+                                  class: 'management-delete-button' %>
+                  </div>
+                </td>
+              </tr>
+            <% end %>
+          <% end %>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="admin-management-card admin-card-green">
+    <div class="admin-section-heading">
+      <div>
+        <p class="admin-section-label">Adoption Community</p>
+        <h2>Adopters (<%= @adopters.count %>)</h2>
+      </div>
+    </div>
+
+    <div class="management-table-wrapper">
+      <table class="management-table">
+        <thead>
+          <tr>
+            <th>Name</th>
+            <th>Email</th>
+            <th>Associated Shelters</th>
+            <th>Actions</th>
+          </tr>
+        </thead>
+
+        <tbody>
+          <% if @adopters.empty? %>
+            <tr>
+              <td colspan="4" class="management-empty-cell">
+                No adopters registered yet.
+              </td>
+            </tr>
+          <% else %>
+            <% @adopters.each do |adopter_user| %>
+              <tr id="user-row-<%= adopter_user.id %>">
+                <td><strong><%= adopter_user.name %></strong></td>
+                <td><%= adopter_user.email %></td>
+                <td>
+                  <%= adopter_user.shelters.sort_by(&:name).map(&:name).join(', ').presence || adopter_user.shelter&.name || 'None' %>
+                </td>
+                <td>
+                  <div class="management-row-actions">
+                    <%= link_to 'Manage Shelters',
+                                shelters_admin_user_path(adopter_user) %>
+
+                    <%= link_to 'Change Password',
+                                password_admin_user_path(adopter_user) %>
+
+                    <%= button_to 'Delete',
+                                  admin_user_path(adopter_user),
+                                  method: :delete,
+                                  data: { turbo_confirm: 'Delete this adopter account?' },
+                                  class: 'management-delete-button' %>
+                  </div>
+                </td>
+              </tr>
+            <% end %>
+          <% end %>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="admin-management-card admin-card-blue">
+    <div class="admin-section-heading">
+      <div>
+        <p class="admin-section-label">Shelter Network</p>
+        <h2>Shelters (<%= @shelters.count %>)</h2>
+      </div>
+    </div>
+
+    <div class="management-table-wrapper">
+      <table class="management-table">
+        <thead>
+          <tr>
+            <th>Name</th>
+            <th>Address</th>
+            <th>Phone</th>
+            <th>Email</th>
+            <th>Actions</th>
+          </tr>
+        </thead>
+
+        <tbody>
+          <% if @shelters.empty? %>
+            <tr>
+              <td colspan="5" class="management-empty-cell">
+                No shelters created yet.
+              </td>
+            </tr>
+          <% else %>
+            <% @shelters.each do |shelter| %>
+              <tr id="shelter-row-<%= shelter.id %>">
+                <td><strong><%= shelter.name %></strong></td>
+                <td><%= shelter.address %></td>
+                <td><%= shelter.phone %></td>
+                <td><%= shelter.email %></td>
+                <td>
+                  <%= button_to 'Delete',
+                                admin_shelter_path(shelter),
+                                method: :delete,
+                                data: { turbo_confirm: 'Delete this shelter?' },
+                                class: 'management-delete-button' %>
+                </td>
+              </tr>
+            <% end %>
+          <% end %>
+        </tbody>
+      </table>
+    </div>
+  </section>
+</div>

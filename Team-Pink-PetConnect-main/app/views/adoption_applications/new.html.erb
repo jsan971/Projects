@@ -1,0 +1,17 @@
+<div class="adoption-page">
+  <div class="adoption-page-header">
+    <p class="adoption-eyebrow">PetConnect Adoption</p>
+    <h1>Submit an Adoption Application</h1>
+    <p>
+      Tell us a little about your home and experience so the shelter can learn more about you.
+    </p>
+  </div>
+
+  <%= render 'form', adoption_application: @adoption_application %>
+
+  <div class="adoption-page-actions">
+    <%= link_to '← Back to My Applications',
+                adoption_applications_path,
+                class: 'adoption-secondary-link' %>
+  </div>
+</div>

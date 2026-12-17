@@ -1,0 +1,51 @@
+<!-- Author: Jacob Sanchez and Fabiola Nino-->
+<!-- Form for site admins to add or update associated shelters for an adopter -->
+
+<div class="admin-form-page">
+  <div class="admin-form-card admin-form-card-blue">
+    <p class="admin-form-eyebrow">Shelter Assignments</p>
+    <h1>Manage Shelters</h1>
+
+    <div class="admin-user-summary">
+      <strong><%= @user.name %></strong>
+      <span><%= @user.email %></span>
+    </div>
+
+    <p class="admin-form-subtitle">
+      Select the shelters that should be associated with this adopter.
+    </p>
+
+    <%= form_with url: shelters_admin_user_path(@user),
+                  method: :patch,
+                  class: 'admin-form' do |form| %>
+      <%= hidden_field_tag 'user[shelter_ids][]', '' %>
+
+      <div class="admin-shelter-options">
+        <% @shelters.each do |shelter| %>
+          <label class="admin-shelter-option" for="shelter_<%= shelter.id %>">
+            <%= check_box_tag 'user[shelter_ids][]',
+                              shelter.id,
+                              @user.shelters.include?(shelter),
+                              id: "shelter_#{shelter.id}" %>
+
+            <span>
+              <strong><%= shelter.name %></strong>
+
+              <% if shelter.address.present? %>
+                <small><%= shelter.address %></small>
+              <% end %>
+            </span>
+          </label>
+        <% end %>
+      </div>
+
+      <div class="admin-form-actions">
+        <%= form.submit 'Update Shelters', class: 'admin-form-submit' %>
+      </div>
+    <% end %>
+
+    <div class="admin-form-back">
+      <%= link_to '← Back to Dashboard', admin_dashboard_path %>
+    </div>
+  </div>
+</div>

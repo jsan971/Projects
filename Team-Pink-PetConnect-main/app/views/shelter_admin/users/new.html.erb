@@ -1,0 +1,48 @@
+<!-- Author: Jacob Sanchez -->
+<!-- Form for shelter admins to create a new shelter staff user or adopter for their assigned shelter -->
+<h1>Create Shelter Staff</h1>
+<p>Creating account for: <strong><%= @shelter&.name || 'Unassigned Shelter' %></strong></p>
+
+<% if @user.errors.any? %>
+  <div>
+    <h2><%= pluralize(@user.errors.count, 'error') %> prohibited this user from being saved:</h2>
+    <ul>
+      <% @user.errors.full_messages.each do |message| %>
+        <li><%= message %></li>
+      <% end %>
+    </ul>
+  </div>
+<% end %>
+
+<%= form_with model: @user, url: shelter_admin_users_path do |form| %>
+  <div>
+    <%= form.label :name, 'Name' %>
+    <%= form.text_field :name %>
+  </div>
+
+  <div>
+    <%= form.label :email, 'Email' %>
+    <%= form.email_field :email %>
+  </div>
+
+  <div>
+    <%= form.label :password, 'Password' %>
+    <%= form.password_field :password %>
+  </div>
+
+  <div>
+    <%= form.label :password_confirmation, 'Password Confirmation' %>
+    <%= form.password_field :password_confirmation %>
+  </div>
+
+  <div>
+    <%= form.label :role, 'Role' %>
+    <%= form.select :role, [['Shelter Staff', 'shelter_staff'], ['Adopter', 'adopter']] %>
+  </div>
+
+  <div>
+    <%= form.submit 'Create Shelter Staff' %>
+  </div>
+<% end %>
+
+<%= link_to 'Back to Dashboard', dashboard_path %>

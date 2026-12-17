@@ -1,0 +1,175 @@
+<!-- Author: Jacob Sanchez and Fabiola Nino-->
+<!-- Dashboard view for shelter admins showing their shelter info, staff table, and associated adopters table -->
+
+<div class="management-page">
+  <div class="management-header">
+    <p class="management-eyebrow">Shelter Management</p>
+    <h1>Shelter Admin Dashboard</h1>
+    <p>Welcome back, <%= current_user.name %>. Manage your shelter, staff, and adopters from one place.</p>
+  </div>
+
+  <% if @shelter %>
+    <section class="management-card management-card-blue">
+      <div class="management-section-heading">
+        <div>
+          <p class="management-section-label">Your Shelter</p>
+          <h2><%= @shelter.name %></h2>
+        </div>
+
+        <span class="management-badge">Assigned Shelter</span>
+      </div>
+
+      <div class="shelter-info-grid">
+        <% if @shelter.address.present? %>
+          <div>
+            <span>Address</span>
+            <strong><%= @shelter.address %></strong>
+          </div>
+        <% end %>
+
+        <% if @shelter.phone.present? %>
+          <div>
+            <span>Phone</span>
+            <strong><%= @shelter.phone %></strong>
+          </div>
+        <% end %>
+
+        <% if @shelter.email.present? %>
+          <div>
+            <span>Email</span>
+            <strong><%= @shelter.email %></strong>
+          </div>
+        <% end %>
+      </div>
+    </section>
+
+    <section class="management-card management-card-green">
+      <div class="management-section-heading">
+        <div>
+          <p class="management-section-label">Pet Listings</p>
+          <h2>Animals at <%= @shelter.name %></h2>
+        </div>
+
+        <%= link_to 'Manage Listings',
+                    pets_path,
+                    class: 'management-action-button' %>
+      </div>
+
+      <p>Add a pet, or edit and remove the listings that belong to your shelter.</p>
+    </section>
+
+    <section class="management-card management-card-green">
+      <div class="management-section-heading">
+        <div>
+          <p class="management-section-label">Team</p>
+          <h2>Shelter Staff (<%= @shelter_staff.count %>)</h2>
+        </div>
+
+        <%= link_to 'Create Shelter Staff',
+                    new_shelter_admin_user_path,
+                    class: 'management-action-button' %>
+      </div>
+
+      <div class="management-table-wrapper">
+        <table class="management-table">
+          <thead>
+            <tr>
+              <th>Name</th>
+              <th>Email</th>
+              <th>Actions</th>
+            </tr>
+          </thead>
+
+          <tbody>
+            <% if @shelter_staff.empty? %>
+              <tr>
+                <td colspan="3" class="management-empty-cell">
+                  No shelter staff members created for this shelter yet.
+                </td>
+              </tr>
+            <% else %>
+              <% @shelter_staff.each do |staff_member| %>
+                <tr id="user-row-<%= staff_member.id %>">
+                  <td><strong><%= staff_member.name %></strong></td>
+                  <td><%= staff_member.email %></td>
+                  <td>
+                    <div class="management-row-actions">
+                      <%= link_to 'Change Password',
+                                  password_shelter_admin_user_path(staff_member) %>
+
+                      <%= button_to 'Delete',
+                                    shelter_admin_user_path(staff_member),
+                                    method: :delete,
+                                    data: { turbo_confirm: 'Delete this staff account?' },
+                                    class: 'management-delete-button' %>
+                    </div>
+                  </td>
+                </tr>
+              <% end %>
+            <% end %>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="management-card management-card-pink">
+      <div class="management-section-heading">
+        <div>
+          <p class="management-section-label">Adoption Community</p>
+          <h2>Shelter Adopters (<%= @shelter_adopters.count %>)</h2>
+        </div>
+
+        <%= link_to 'Create Shelter Adopter',
+                    new_shelter_admin_user_path(role: 'adopter'),
+                    class: 'management-action-button management-action-pink' %>
+      </div>
+
+      <div class="management-table-wrapper">
+        <table class="management-table">
+          <thead>
+            <tr>
+              <th>Name</th>
+              <th>Email</th>
+              <th>Actions</th>
+            </tr>
+          </thead>
+
+          <tbody>
+            <% if @shelter_adopters.empty? %>
+              <tr>
+                <td colspan="3" class="management-empty-cell">
+                  No adopters associated with this shelter yet.
+                </td>
+              </tr>
+            <% else %>
+              <% @shelter_adopters.each do |adopter_member| %>
+                <tr id="user-row-<%= adopter_member.id %>">
+                  <td><strong><%= adopter_member.name %></strong></td>
+                  <td><%= adopter_member.email %></td>
+                  <td>
+                    <div class="management-row-actions">
+                      <%= link_to 'Change Password',
+                                  password_shelter_admin_user_path(adopter_member) %>
+
+                      <%= button_to 'Remove',
+                                    shelter_admin_user_path(adopter_member),
+                                    method: :delete,
+                                    data: { turbo_confirm: 'Remove this adopter from your shelter?' },
+                                    class: 'management-delete-button' %>
+                    </div>
+                  </td>
+                </tr>
+              <% end %>
+            <% end %>
+          </tbody>
+        </table>
+      </div>
+    </section>
+  <% else %>
+    <div class="management-empty-state">
+      <div class="management-empty-icon">🏠</div>
+      <h2>No shelter assigned</h2>
+      <p>You have not been assigned to a shelter yet. Please contact an administrator.</p>
+    </div>
+  <% end %>
+</div>

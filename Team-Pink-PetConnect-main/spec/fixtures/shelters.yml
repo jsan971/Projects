@@ -1,0 +1,14 @@
+# Author: Jacob Sanchez
+# Fixture data for shelters used across RSpec tests.
+
+one:
+  name: "City Animal Shelter"
+  address: "100 Rescue Way, Austin, TX"
+  phone: "512-555-0100"
+  email: "contact@cityanimalshelter.org"
+
+two:
+  name: "Hill Country Rescue"
+  address: "200 Hill Rd, Austin, TX"
+  phone: "512-555-0200"
+  email: "info@hillcountryrescue.org"

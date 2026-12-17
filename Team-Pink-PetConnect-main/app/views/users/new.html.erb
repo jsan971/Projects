@@ -1,0 +1,66 @@
+<!-- Author: Jacob Sanchez and Fabiola Nino -->
+<!-- Public registration form strictly creating adopter accounts -->
+
+<div class="auth-page">
+  <div class="auth-card">
+    <p class="auth-eyebrow">Join PetConnect</p>
+    <h1>Create Your Account</h1>
+    <p class="auth-subtitle">
+      Create an adopter account to save pets, apply for adoption, and track your applications.
+    </p>
+
+    <% if @user.errors.any? %>
+      <div class="auth-error-box" role="alert">
+        <h2>
+          <%= pluralize(@user.errors.count, 'error') %>
+          prevented your account from being created:
+        </h2>
+
+        <ul>
+          <% @user.errors.full_messages.each do |message| %>
+            <li><%= message %></li>
+          <% end %>
+        </ul>
+      </div>
+    <% end %>
+
+    <%= form_with model: @user, url: register_path, class: 'auth-form' do |form| %>
+      <div class="auth-form-group">
+        <%= form.label :name, 'Name' %>
+        <%= form.text_field :name,
+                            autocomplete: 'name',
+                            placeholder: 'Your name' %>
+      </div>
+
+      <div class="auth-form-group">
+        <%= form.label :email, 'Email' %>
+        <%= form.email_field :email,
+                             autocomplete: 'email',
+                             placeholder: 'you@example.com' %>
+      </div>
+
+      <div class="auth-form-group">
+        <%= form.label :password, 'Password' %>
+        <%= form.password_field :password,
+                                autocomplete: 'new-password',
+                                placeholder: 'Create a password' %>
+      </div>
+
+      <div class="auth-form-group">
+        <%= form.label :password_confirmation, 'Password Confirmation' %>
+        <%= form.password_field :password_confirmation,
+                                autocomplete: 'new-password',
+                                placeholder: 'Re-enter your password' %>
+      </div>
+
+      <div class="auth-form-actions">
+        <%= form.submit 'Register', class: 'auth-primary-button' %>
+      </div>
+    <% end %>
+
+    <div class="auth-helper">
+      <span>Already have an account?</span>
+      <%= link_to 'Log in', login_path %>
+    </div>
+  </div>
+</div>

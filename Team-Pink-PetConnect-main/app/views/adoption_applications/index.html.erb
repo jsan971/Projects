@@ -1,0 +1,57 @@
+<div class="adoption-page">
+  <div class="adoption-page-header">
+    <p class="adoption-eyebrow">Your Adoption Journey</p>
+    <% if shelter_reviewer? %>
+      <h1>Shelter Applications</h1>
+      <p>Review applications submitted for pets at your shelter.</p>
+    <% else %>
+      <h1>My Adoption Applications</h1>
+      <p>Review the pets you have applied for and keep track of each application's status.</p>
+    <% end %>
+  </div>
+
+  <% if @adoption_applications.any? %>
+    <div class="adoption-applications-grid">
+      <% @adoption_applications.each do |application| %>
+        <article class="adoption-application-card">
+          <div class="adoption-card-header">
+            <div>
+              <span class="adoption-pet-label">Application for</span>
+              <h2><%= application.pet&.name || "Pet ##{application.pet_id}" %></h2>
+              <% if shelter_reviewer? %>
+                <p class="adoption-applicant-name"><strong>Applicant:</strong> <%= application.user.name %></p>
+              <% end %>
+            </div>
+
+            <span class="adoption-status-badge">
+              <%= application.status %>
+            </span>
+          </div>
+
+          <div class="adoption-card-details">
+            <p>
+              <strong>Submitted:</strong>
+              <%= application.submitted_at&.strftime('%B %d, %Y') %>
+            </p>
+          </div>
+
+          <%= link_to 'View Application →',
+                      adoption_application_path(application),
+                      class: 'adoption-card-link' %>
+        </article>
+      <% end %>
+    </div>
+  <% else %>
+    <div class="adoption-empty-state">
+      <h2>No applications yet</h2>
+      <% if shelter_reviewer? %>
+        <p>No one has applied for a pet at your shelter yet.</p>
+      <% else %>
+        <p>You have not submitted any adoption applications yet.</p>
+      <% end %>
+      <%= link_to 'Browse Available Pets',
+                  pets_path,
+                  class: 'adoption-primary-link' %>
+    </div>
+  <% end %>
+</div>

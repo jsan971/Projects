@@ -1,0 +1,39 @@
+#!/usr/bin/env bash
+set -e
+
+cd "$(git rev-parse --show-toplevel)"
+export BUNDLE_GEMFILE="$PWD/Gemfile"
+
+if ! command -v ruby >/dev/null 2>&1; then
+  echo "pre-commit: ruby not found" >&2
+  exit 1
+fi
+
+failed=()
+
+run_step() {
+  local name="$1"
+  shift
+  echo "pre-commit: $name"
+  if ! "$@"; then
+    echo "pre-commit: $name failed" >&2
+    failed+=("$name")
+  fi
+}
+
+run_step "rubocop" ruby bin/rubocop
+run_step "erb_lint" ruby bin/erb_lint --lint-all
+run_step "brakeman" ruby bin/brakeman --quiet --no-pager --exit-on-warn --exit-on-error
+run_step "bundler-audit" ruby bin/bundler-audit
+run_step "importmap audit" ruby bin/importmap audit
+run_step "rspec" ruby bin/rspec
+run_step "cucumber" ruby bin/cucumber
+run_step "combined coverage report" ruby bin/coverage
+run_step "rubycritic" ruby bin/rubycritic
+
+if [ "${#failed[@]}" -ne 0 ]; then
+  echo >&2
+  echo "pre-commit: commit blocked, fix these and try again:" >&2
+  printf '  - %s\n' "${failed[@]}" >&2
+  exit 1
+fi

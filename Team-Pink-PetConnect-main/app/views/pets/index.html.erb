@@ -1,0 +1,183 @@
+<% content_for :title, shelter_member? ? 'Manage Pet Listings' : 'All Pets' %>
+
+<main class="pets-page">
+  <div class="pets-page-header">
+    <div>
+      <% if shelter_member? %>
+        <p class="pets-page-eyebrow">Shelter staff portal</p>
+        <h1>Manage Pet Listings</h1>
+      <% else %>
+        <p class="pets-page-eyebrow">Find your new best friend</p>
+        <h1>All Pets</h1>
+      <% end %>
+      <% if shelter_member? && !show_all_shelters? %>
+        <p>Showing pets at <%= current_user.shelter&.name || 'your shelter' %>.</p>
+      <% elsif shelter_member? %>
+        <p>Showing pets at every shelter.</p>
+      <% else %>
+        <!-- <p>Browse pets currently looking for their forever homes.</p> -->
+        <p>Browse all pets. You can filter by species, breed, sex, shelter, and adoption status.</p>
+      <% end %>
+    </div>
+
+    <% if shelter_member? %>
+      <div class="pets-page-actions">
+        <% if show_all_shelters? %>
+          <%= button_to 'All shelters: On',
+                        pets_path,
+                        method: :get,
+                        class: 'pets-toggle-button pets-toggle-button-on',
+                        aria: { pressed: true } %>
+        <% else %>
+          <%= button_to 'All shelters: Off',
+                        pets_path,
+                        method: :get,
+                        params: { all: 1 },
+                        class: 'pets-toggle-button',
+                        aria: { pressed: false } %>
+        <% end %>
+
+        <%= link_to 'Add New Pet',
+                    new_pet_path,
+                    class: 'pets-add-button' %>
+      </div>
+    <% end %>
+  </div>
+
+  <%= form_with url: pets_path, method: :get, local: true do |form| %>
+    <% if shelter_member? && show_all_shelters? %>
+      <%= hidden_field_tag :all, '1' %>
+    <% end %>
+
+    <div class="pets-filters">
+      <div>
+        <%= form.label :species, 'Species' %>
+        <%= form.select :species,
+                        options_for_select(
+                          [['Any species', '']] + @species_options.map { |value| [value, value] },
+                          @filters[:species]
+                        ) %>
+      </div>
+
+      <div>
+        <%= form.label :breed, 'Breed' %>
+        <%= form.select :breed,
+                        options_for_select(
+                          [['Any breed', '']] + @breed_options.map { |value| [value, value] },
+                          @filters[:breed]
+                        ) %>
+      </div>
+
+      <div>
+        <%= form.label :sex, 'Sex' %>
+        <%= form.select :sex,
+                        options_for_select(
+                          [['Any sex', '']] + @sex_options.map { |value| [value, value] },
+                          @filters[:sex]
+                        ) %>
+      </div>
+
+      <div>
+        <%= form.label :shelter_id, 'Shelter' %>
+        <%= form.select :shelter_id,
+                        options_for_select(
+                          [['Any shelter', '']] + @shelter_options,
+                          @filters[:shelter_id]
+                        ) %>
+      </div>
+
+      <div>
+        <%= form.label :adoption_status, 'Adoption status' %>
+        <%= form.select :adoption_status,
+                        options_for_select(
+                          [['Any status', '']] +
+                            Pet::ADOPTION_STATUS.map { |value| [value.titleize, value] },
+                          @filters[:adoption_status]
+                        ) %>
+      </div>
+
+      <%= form.submit 'Filter pets' %>
+      <%= link_to 'Clear filters',
+                  pets_path(all: (1 if shelter_member? && show_all_shelters?)) %>
+    </div>
+  <% end %>
+
+  <% if @pets.any? %>
+    <div class="pets-grid">
+      <% @pets.each do |pet| %>
+        <article class="pet-card">
+          <% if pet.image_url.present? %>
+            <%= image_tag pet.image_url,
+                          alt: pet.name,
+                          class: 'pet-card-image' %>
+          <% else %>
+            <div class="pet-card-placeholder">
+              🐾
+            </div>
+          <% end %>
+
+          <div class="pet-card-info">
+            <div class="pet-card-heading">
+              <h2><%= link_to pet.name, pet_path(pet) %></h2>
+
+              <span class="pet-card-status">
+                <%= pet.adoption_status.titleize %>
+              </span>
+            </div>
+
+            <p><strong>Species:</strong> <%= pet.species %></p>
+            <p><strong>Breed:</strong> <%= pet.breed.presence || 'Not listed' %></p>
+
+            <% if pet.age.present? %>
+              <p><strong>Age:</strong> <%= pet.age %> years</p>
+            <% end %>
+
+            <% if pet.sex.present? %>
+              <p><strong>Sex:</strong> <%= pet.sex %></p>
+            <% end %>
+
+            <% if pet.size.present? %>
+              <p><strong>Size:</strong> <%= pet.size %></p>
+            <% end %>
+
+            <% if pet.description.present? %>
+              <p class="pet-card-description">
+                <strong>Description:</strong> <%= pet.description %>
+              </p>
+            <% end %>
+
+            <p><strong>Shelter:</strong> <%= pet.shelter.name %></p>
+
+            <div class="pet-card-actions">
+              <%= link_to 'View Details →',
+                          pet_path(pet),
+                          class: 'pet-card-link' %>
+
+              <% if shelter_member? && current_user.shelter_id == pet.shelter_id %>
+                <%= link_to 'Edit',
+                            edit_pet_path(pet),
+                            class: 'pet-card-link' %>
+
+                <%= link_to 'Delete',
+                            pet_path(pet),
+                            method: :delete,
+                            data: { confirm: 'Are you sure?' },
+                            class: 'pet-card-link pet-card-delete-link' %>
+              <% end %>
+            </div>
+          </div>
+        </article>
+      <% end %>
+    </div>
+  <% else %>
+    <div class="pets-empty-state">
+      <div class="pets-empty-icon">🐾</div>
+      <h2>No available pets right now</h2>
+      <% if shelter_member? && !show_all_shelters? %>
+        <p>Your shelter has no listings yet. Add a pet, or turn on All shelters to see other listings.</p>
+      <% else %>
+        <p>There are no pets currently available for adoption. Please check back again soon.</p>
+      <% end %>
+    </div>
+  <% end %>
+</main>
